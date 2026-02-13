@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Step Love Game</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+.step{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+background:#ff1493;
+color:white;
+transition:0.3s;
+}
+
+#no{
+background:white;
+color:#ff1493;
+}
+
+.fire{
+position:absolute;
+width:6px;
+height:6px;
+background:yellow;
+border-radius:50%;
+animation:boom 1s linear forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(30);opacity:0;}
+}
+
+.gameHeart{
+font-size:30px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ AUDIO FORMAT CHANGED TO .m4a -->
+<audio id="music" src="love.mp3.m4a" loop></audio>
+<audio id="boom" src="boom.mp3.m4a"></audio>
+<audio id="voice" src="voice.mp3.m4a"></audio>
+<audio id="giftSound" src="gift.mp3.m4a"></audio>
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+<h1>Will You Be My Forever 💖</h1>
+<button id="yes">YES</button>
+<button id="no">NO</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+<h2>Catch 5 Hearts To Continue 💕</h2>
+<div id="heartArea"></div>
+<p id="scoreText"></p>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+<h2>Click The Gift 🎁</h2>
+<div id="gift" style="font-size:60px;cursor:pointer;">🎁</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step4">
+<h2>Choose The Right Answer</h2>
+<p>Who is my whole universe 🪐</p>
+<button onclick="nextStep()">YOU 💖</button>
+<button>Someone else</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="step5">
+<h2>Mini Tap Game 💋</h2>
+<p>Tap 10 times</p>
+<button onclick="tapGame()">Tap Me</button>
+<p id="tapCount"></p>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" id="step6">
+<h2>You unlocked more love 🫀</h2>
+<button onclick="nextStep()">Next</button>
+</div>
+
+<!-- STEP 7 -->
+<div class="step" id="step7">
+<h2>More Fireworks 🎆</h2>
+<button onclick="fireworks()">Celebrate</button>
+<button onclick="nextStep()">Next</button>
+</div>
+
+<!-- STEP 8 -->
+<div class="step" id="step8">
+<h2>Memory Step 🥹</h2>
+<p>Every heartbeat beats for you 🫀</p>
+<button onclick="nextStep()">Next</button>
+</div>
+
+<!-- STEP 9 -->
+<div class="step" id="step9">
+<h2>Almost Final 💖</h2>
+<button onclick="nextStep()">Open Final Surprise</button>
+</div>
+
+<!-- STEP 10 -->
+<div class="step" id="step10">
+<h2 style="color:#ff1493;">FINAL MESSAGE 💖</h2>
+<p style="line-height:1.8;">
+𝙈𝙔 𝙅𝘼𝘼𝙉 𝙈𝙔 𝘽𝙀𝙂𝙐𝙈 𝙈𝙔 𝘽𝙀𝘼𝙐𝙏𝙄𝙁𝙐𝙇 𝙒𝙄𝙁𝙀 𝙈𝙔 𝘼𝙉𝙂𝙍𝙔 𝘽𝙄𝙍𝘿 𝙈𝙔 𝘽𝘼𝘽𝙔 𝙀𝙇𝙀𝙋𝙃𝘼𝙉𝙏 𝙈𝙔 𝙇𝙄𝙁𝙀 𝙈𝙔 𝙒𝙃𝙊𝙇𝙀 𝙐𝙉𝙄𝙑𝙀𝙍𝙎𝙀 🪐♥️✨
+
+𝙃𝘼𝙋𝙋𝙔 𝙑𝘼𝙇𝙀𝙉𝙏𝙄𝙉𝙀𝙎 𝘿𝘼𝙔 𝙈𝙔 𝙇𝙊𝙑𝙀 ♥️✨
+
+𝙏𝙊𝘿𝘼𝙔 𝙊𝙉 𝙏𝙃𝙄𝙎 𝙑𝘼𝙇𝙀𝙉𝙏𝙄𝙉𝙀𝙎 𝘿𝘼𝙔 𝙄 𝙅𝙐𝙎𝙏 𝙒𝘼𝙉𝙏 𝙏𝙊 𝙏𝙀𝙇𝙇 𝙔𝙊𝙐 𝙃𝙊𝙒 𝙈𝙐𝘾𝙃 𝙄 𝙇𝙊𝙑𝙀 𝙔𝙊𝙐 🫀🥹 𝙔𝙊𝙐 𝘼𝙍𝙀 𝙉𝙊𝙏 𝙅𝙐𝙎𝙏 𝙈𝙔 𝙇𝙊𝙑𝙀 𝙔𝙊𝙐 𝘼𝙍𝙀 𝙈𝙔 𝙋𝙀𝘼𝘾𝙀 𝙈𝙔 𝘾𝙊𝙈𝙁𝙊𝙍𝙏 𝙈𝙔 𝙃𝘼𝙋𝙋𝙄𝙉𝙀𝙎𝙎 𝙈𝙔 𝙁𝙊𝙍𝙀𝙑𝙀𝙍 ♥️✨
+
+𝙎𝙄𝙉𝘾𝙀 𝙔𝙊𝙐 𝘾𝘼𝙈𝙀 𝙄𝙉𝙏𝙊 𝙈𝙔 𝙇𝙄𝙁𝙀 𝙈𝙔 𝙒𝙊𝙍𝙇𝘿 𝘽𝙀𝘾𝘼𝙈𝙀 𝘽𝙀𝘼𝙐𝙏𝙄𝙁𝙐𝙇 🪐✨ 𝙀𝙑𝙀𝙍𝙔 𝙃𝙀𝘼𝙍𝙏𝘽𝙀𝘼𝙏 𝘽𝙀𝘼𝙏𝙎 𝙁𝙊𝙍 𝙔𝙊𝙐 🫀🥹 𝙀𝙑𝙀𝙍𝙔 𝙎𝙈𝙄𝙇𝙀 𝙄𝙎 𝘽𝙀𝘾𝘼𝙐𝙎𝙀 𝙊𝙁 𝙔𝙊𝙐 ♥️ 𝙀𝙑𝙀𝙍𝙔 𝘿𝙍𝙀𝘼𝙈 𝙄 𝙎𝙀𝙀 𝙄𝙉𝘾𝙇𝙐𝘿𝙀𝙎 𝙔𝙊𝙐 ✨
+
+𝙈𝙔 𝘽𝙀𝙂𝙐𝙈 𝙔𝙊𝙐 𝘼𝙍𝙀 𝙈𝙔 𝙎𝘼𝙁𝙀 𝙋𝙇𝘼𝘾𝙀 🫂 𝙊𝙉 𝙏𝙃𝙄𝙎 𝙑𝘼𝙇𝙀𝙉𝙏𝙄𝙉𝙀𝙎 𝘿𝘼𝙔 𝙄 𝙋𝙍𝙊𝙈𝙄𝙎𝙀 𝙏𝙊 𝙇𝙊𝙑𝙀 𝙔𝙊𝙐 𝙈𝙊𝙍𝙀 𝘼𝙉𝘿 𝙈𝙊𝙍𝙀 𝙀𝙑𝙀𝙍𝙔 𝘿𝘼𝙔 🫀♥️ 𝙄 𝙋𝙍𝙊𝙈𝙄𝙎𝙀 𝙏𝙊 𝙎𝙏𝘼𝙉𝘿 𝘽𝙔 𝙔𝙊𝙐 𝙁𝙊𝙍𝙀𝙑𝙀𝙍 🪐 𝙄 𝙋𝙍𝙊𝙈𝙄𝙎𝙀 𝙏𝙊 𝙃𝙊𝙇𝘿 𝙔𝙊𝙐 𝘾𝙇𝙊𝙎𝙀 𝘼𝙉𝘿 𝙉𝙀𝙑𝙀𝙍 𝙇𝙀𝙏 𝙔𝙊𝙐 𝙁𝙀𝙀𝙇 𝘼𝙇𝙊𝙉𝙀 🫂🥹
+
+𝙈𝙔 𝘼𝙉𝙂𝙍𝙔 𝘽𝙄𝙍𝘿 💋 𝙈𝙔 𝘽𝘼𝘽𝙔 𝙀𝙇𝙀𝙋𝙃𝘼𝙉𝙏 🥹 𝙔𝙊𝙐 𝘼𝙍𝙀 𝙈𝙔 𝙇𝙄𝙁𝙀 𝙈𝙔 𝙃𝙀𝘼𝙍𝙏 𝙈𝙔 𝙀𝙑𝙀𝙍𝙔𝙏𝙃𝙄𝙉𝙂 🫀♥️✨
+
+𝙃𝘼𝙋𝙋𝙔 𝙑𝘼𝙇𝙀𝙉𝙏𝙄𝙉𝙀𝙎 𝘿𝘼𝙔 𝙈𝙔 𝙁𝙊𝙍𝙀𝙑𝙀𝙍 🪐♥️🫀🥹😭💋✨
+</p>
+</div>
+
+<script>
+
+let current=1;
+let yes=document.getElementById("yes");
+let no=document.getElementById("no");
+let music=document.getElementById("music");
+let boom=document.getElementById("boom");
+let giftSound=document.getElementById("giftSound");
+
+let size=18;
+
+no.onclick=function(){
+size+=5;
+yes.style.fontSize=size+"px";
+no.style.transform="scale(0.8)";
+}
+
+yes.onclick=function(){
+music.play();
+fireworks();
+nextStep();
+}
+
+function nextStep(){
+document.getElementById("step"+current).classList.remove("active");
+current++;
+document.getElementById("step"+current).classList.add("active");
+}
+
+function fireworks(){
+for(let i=0;i<80;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.style.left=Math.random()*window.innerWidth+"px";
+f.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(f);
+boom.currentTime=0;
+boom.play();
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+let score=0;
+let area=document.getElementById("heartArea");
+let scoreText=document.getElementById("scoreText");
+
+function spawnHeart(){
+let h=document.createElement("span");
+h.className="gameHeart";
+h.innerHTML="💖";
+h.onclick=function(){
+score++;
+scoreText.innerHTML="Hearts: "+score;
+h.remove();
+if(score>=5){
+nextStep();
+}
+}
+area.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+
+setInterval(()=>{
+if(current==2){
+spawnHeart();
+}
+},800);
+
+document.getElementById("gift").onclick=function(){
+this.innerHTML="💝";
+giftSound.play();
+nextStep();
+}
+
+let taps=0;
+function tapGame(){
+taps++;
+document.getElementById("tapCount").innerHTML="Taps: "+taps;
+if(taps>=10){
+nextStep();
+}
+}
+
+</script>
+
+</body>
+</html> 
